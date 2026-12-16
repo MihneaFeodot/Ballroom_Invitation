@@ -355,11 +355,11 @@ function applyTheme(k){
 /* ---- Scalare scenă ---- */
 function fit(){
   var W=innerWidth,H=innerHeight,IW=870,IH=1303,FX=577,FY=575,land=W/H>1.15;
-  var k=Math.max(W/IW,H/IH)*(land?1.12:1),iw=IW*k,ih=IH*k;
-  var tx=land?W*.6:W*.52,ty=land?H*.52:H*.44;
-  var left=Math.min(0,Math.max(W-iw,tx-FX*k)),top=Math.min(0,Math.max(H-ih,ty-FY*k));
-  var im=$('#phimg');im.style.left=left+'px';im.style.top=top+'px';im.style.width=iw+'px';im.style.height=ih+'px';
-  var ex=left+FX*k,ey=top+FY*k,es=1.43*k,eo=Math.min(Math.min(W*.78,640)/300,H*.8/330);
+  var k=Math.max(W/IW,H/IH)*(land?.68:1),iw=IW*k,ih=IH*k;
+  var tx=land?W*.56:W*.52,ty=land?H*.5:H*.44;
+  var left=iw<W?(W-iw)/2:Math.min(0,Math.max(W-iw,tx-FX*k)),top=Math.min(0,Math.max(H-ih,ty-FY*k));
+  var im=$('#phimg');im.style.left=left+'px';im.style.top=top+'px';im.style.width=iw+'px';im.style.height=ih+'px';var mk=iw<W?'linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%)':'none';im.style.webkitMaskImage=mk;im.style.maskImage=mk;
+  var ex=left+FX*k,ey=top+FY*k,es=(land?1.3:1.43)*k,eo=Math.min(Math.min(W*.78,640)/300,H*.8/330);
   var st=$('#stage').style;
   st.setProperty('--ex',ex.toFixed(1)+'px');st.setProperty('--ey',ey.toFixed(1)+'px');
   st.setProperty('--es',es.toFixed(4));st.setProperty('--eo',eo.toFixed(4));
